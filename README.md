@@ -28,7 +28,7 @@ Windows: ketik perintah yang sama di **Windows Terminal / PowerShell / Command P
 git clone https://github.com/hayyzanzz/struktur-pengkondisian.git
 cd struktur-pengkondisian
 npm install
-node struktur-pengkondisian.js
+node strukturpengkondisian.js
 ```
 
 ## Teknologi

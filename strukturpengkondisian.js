@@ -34,8 +34,20 @@ function tanyaN(teks) {
     return prompt(chalk.hex('#22d3ee')('  ▶ '))
 }
 
+function tanyaAngka(teks) {
+    while (true) {
+        let input = tanyaN(teks)
+        if (input === null) process.exit(0)
+        if (input.trim() !== '' && !isNaN(Number(input))) {
+            return Number(input)
+        }
+        console.log()
+        kotak(' ERROR ', 'Input harus berupa angka!', '#f87171')
+    }
+}
+
 const banner = figlet.textSync('PENGKONDISIAN', { font: 'ANSI Shadow' })
-const bannerContent = gradient(['#22d3ee', '#a78bfa']).multiline(banner)
+const bannerContent = gradient(['#1f7f8e', '#a78bfa']).multiline(banner)
 console.log()
 console.log(boxen(bannerContent, {
     padding: { left: 2, right: 2, top: 0, bottom: 0 },
@@ -49,74 +61,93 @@ console.log(chalk.dim('  Pilih nomor tugas dari menu di bawah'))
 console.log()
 
 function cekGanjilGenap() {
-    let angka = Number(tanyaN("Masukkan angka: "))
+    let angka = tanyaAngka('Masukkan angka')
 
-    let hasil = angka % 2 === 0 ? "Genap" : "Ganjil"
+    let hasil
+    if (!Number.isInteger(angka)) {
+        hasil = 'Bukan bilangan bulat'
+    } else if (angka % 2 === 0) {
+        hasil = 'Genap'
+    } else {
+        hasil = 'Ganjil'
+    }
 
-    kotak("CEK GANJIL GENAP",
-        `Angka: ${angka}\nHasil: ${hasil}`,
-        '#22d3ee')
+    console.log()
+    kotak(' CEK GANJIL GENAP ', `Angka : ${angka}\nHasil : ${hasil}`, '#22d3ee')
 }
 
 function nilaiTerbesarDuaInput() {
-    let a = Number(tanyaN("Masukkan nilai a: "))
-    let b = Number(tanyaN("Masukkan nilai b: "))
+    let a = tanyaAngka('Masukkan nilai pertama')
+    let b = tanyaAngka('Masukkan nilai kedua')
 
-    let terbesar = a > b ? a : b
+    let hasil
+    if (a > b) {
+        hasil = `Nilai terbesar adalah ${a}`
+    } else if (b > a) {
+        hasil = `Nilai terbesar adalah ${b}`
+    } else {
+        hasil = `Kedua nilai sama besar (${a})`
+    }
 
-    kotak("NILAI TERBESAR",
-        `Nilai a: ${a}\nNilai b: ${b}\nTerbesar: ${terbesar}`,
-        '#22d3ee')
+    console.log()
+    kotak(' NILAI TERBESAR ', `Nilai 1 : ${a}\nNilai 2 : ${b}\nHasil   : ${hasil}`, '#22d3ee')
 }
 
 function cekKelipatan10() {
-    let angka = Number(tanyaN("Masukkan angka: "))
+    let angka = tanyaAngka('Masukkan angka')
 
-    let hasil = angka % 10 === 0 ? "Kelipatan 10" : "Bukan Kelipatan 10"
+    let hasil
+    if (angka % 10 === 0) {
+        hasil = 'Kelipatan 10'
+    } else {
+        hasil = 'Bukan kelipatan 10'
+    }
 
-    kotak("CEK KELIPATAN 10",
-        `Angka: ${angka}\nHasil: ${hasil}`,
-        '#22d3ee')
+    console.log()
+    kotak(' CEK KELIPATAN 10 ', `Angka : ${angka}\nHasil : ${hasil}`, '#22d3ee')
 }
 
 function statusZat() {
-    let suhu = Number(tanyaN("Masukkan suhu (derajat Celcius): "))
+    let suhu = tanyaAngka('Masukkan suhu (derajat Celcius)')
 
     let status
     if (suhu <= 0) {
-        status = "Padat"
-    } else if (suhu >= 100) {
-        status = "Gas"
+        status = 'Padat'
+    } else if (suhu < 100) {
+        status = 'Cair'
     } else {
-        status = "Cair"
+        status = 'Gas'
     }
 
-    kotak("STATUS ZAT",
-        `Suhu: ${suhu} °C\nStatus: ${status}`,
-        '#22d3ee')
+    console.log()
+    kotak(' STATUS ZAT ', `Suhu  : ${suhu} °C\nWujud : ${status}`, '#22d3ee')
 }
 
 function predikatNilai() {
-    let nilai = Number(tanyaN("Masukkan nilai (0-100): "))
+    let nilai = tanyaAngka('Masukkan nilai (0 - 100)')
 
     let predikat
     if (nilai < 0 || nilai > 100) {
-        predikat = "out of range"
+        predikat = 'out of range'
     } else if (nilai >= 90) {
-        predikat = "A"
+        predikat = 'A'
     } else if (nilai >= 80) {
-        predikat = "B"
+        predikat = 'B'
     } else if (nilai >= 75) {
-        predikat = "C"
+        predikat = 'C'
     } else if (nilai >= 60) {
-        predikat = "D"
+        predikat = 'D'
     } else {
-        predikat = "E"
+        predikat = 'E'
     }
+
+    console.log()
+    kotak(' PREDIKAT NILAI ', `Nilai    : ${nilai}\nPredikat : ${predikat}`, '#22d3ee')
+}
 
 async function main() {
     while (true) {
-        console.log(chalk.hex('#22d3ee')('╔' + '═'.repeat(19) + ' PILIH TUGAS ' + '═'.repeat(19) + '╗'))
+        console.log(chalk.hex('#22d3ee')('╔' + '═'.repeat(19) + ' PILIH TUGAS ' + '═'.repeat(20) + '╗'))
         console.log(chalk.hex('#22d3ee')('║') + chalk.white('  Gunakan panah ↑↓ lalu tekan Enter'.padEnd(52)) + chalk.hex('#22d3ee')('║'))
         console.log(chalk.hex('#22d3ee')('╚' + '═'.repeat(52) + '╝'))
 
@@ -127,14 +158,12 @@ async function main() {
             pageSize: 10,
             loop: true,
             choices: [
-                { title: chalk.dim('──────────── TUGAS ────────────'), value: 0, disabled: true },
                 { title: '  1.  Cek Ganjil Genap', value: 1 },
                 { title: '  2.  Nilai Terbesar Dua Input', value: 2 },
                 { title: '  3.  Cek Kelipatan 10', value: 3 },
                 { title: '  4.  Status Zat', value: 4 },
                 { title: '  5.  Predikat Nilai', value: 5 },
-                { title: chalk.dim('──────────── KELUAR ────────────'), value: 0, disabled: true },
-                { title: '  0.  Keluar', value: 0 }
+                { title: chalk.yellow('  0.  Keluar'), value: 0 }
             ]
         })
 
@@ -178,8 +207,8 @@ async function main() {
         }
 
         console.log()
-        const kembali = tanyaY('Kembali ke menu utama? (y/n)')
-        if (kembali.toLowerCase() !== 'y') {
+        const kembali = tanyaY('Kembali ke menu utama?')
+        if (!kembali || kembali.trim().toLowerCase() !== 'y') {
             console.log(boxen(chalk.yellow('Sampai jumpa!'), {
                 padding: 1,
                 borderStyle: 'double',
@@ -193,7 +222,3 @@ async function main() {
 }
 
 main()
-    kotak("PREDIKAT NILAI",
-        `Nilai: ${nilai}\nPredikat: ${predikat}`,
-        '#22d3ee')
-}
